@@ -204,7 +204,7 @@
       h += '<div class="card" style="margin-bottom:14px"><h2 style="font-size:19px;margin-bottom:6px">Set up your kitchen</h2>' +
         '<p class="sub" style="margin:0 0 12px">Add your stock items (rice, chicken, oil…), then your dishes with their recipes. The app then works out what each plate costs you.</p>' +
         '<div class="btns"><button class="btn small" data-act="go:stock">Add stock items</button><button class="btn small alt" data-act="go:menu">Add dishes</button></div>' +
-        '<p class="sub" style="margin:12px 0 0">Just looking around? <button class="link" data-act="demo">Load sample data</button></p></div>';
+        (syncConfigured() ? '</div>' : '<p class="sub" style="margin:12px 0 0">Just looking around? <button class="link" data-act="demo">Load sample data</button></p></div>');
     }
     h += alertBanners();
     h += '<div class="bill"><div class="date">' + DAYS[dt.getDay()] + ', ' + dd + ' ' + MONTHS[mo - 1] + '</div>' +

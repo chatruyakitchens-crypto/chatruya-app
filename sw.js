@@ -1,6 +1,6 @@
 /* Chatruya Kitchens offline cache. Bump VERSION when you change any app file. */
-const VERSION = 'chatruya-v8';
-const FILES = ['./', './index.html', './core.js?v=1.8', './app.js?v=1.8', './app2.js?v=1.8', './app3.js?v=1.8', './app4.js?v=1.8', './app5.js?v=1.8', './manifest.webmanifest',
+const VERSION = 'chatruya-v10';
+const FILES = ['./', './index.html', './core.js?v=2.0', './app.js?v=2.0', './app2.js?v=2.0', './app3.js?v=2.0', './app4.js?v=2.0', './app5.js?v=2.0', './app6.js?v=2.0', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {

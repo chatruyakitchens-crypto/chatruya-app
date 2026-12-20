@@ -341,18 +341,22 @@
       '<div class="section" style="margin-top:0"><h2>Kitchen</h2></div>' +
       field('Kitchen name', '<input class="in" name="kitchenName" value="' + esc(m.kitchenName || 'Chatruya Kitchens') + '">', 'Shown on top and on WhatsApp bills.') +
       field('Kitchen WhatsApp number', '<input class="in" name="kitchenPhone" type="tel" value="' + esc((S.get('config', 'kitchen') || {}).phone || '') + '" placeholder="98765 43210">', 'Printed on PDF bills and menu posters. Shared with every phone.') +
-      field('Your name on this phone', '<input class="in" name="userName" value="' + esc(m.userName || '') + '" placeholder="Priya">', 'Saved with each order and expense so you know who entered it.') +
+      (A.ownersField ? A.ownersField() : '') +
+      field('Your name on this phone', '<input class="in" name="userName" value="' + esc(m.userName || '') + '" placeholder="Optional, e.g. your first name">', 'Not a login. Any name you like, so you can see who entered each order. You can leave it empty.') +
       '<div class="section"><h2>Share between phones</h2></div>' +
+      (A.inviteBlock ? A.inviteBlock() : '') +
       '<div class="note">' + esc(status) + '</div>' +
+      (A.syncConfigured() ? '<details class="more"><summary><span>Connection details</span></summary><div class="inner">' : '') +
       field('Sync link', '<input class="in" name="syncUrl" type="url" value="' + esc(m.syncUrl || '') + '" placeholder="https://script.google.com/macros/s/…/exec">', 'The web app link from your Google Sheet. See the setup guide.') +
-      field('Sync key', '<input class="in" name="syncKey" type="password" value="' + esc(m.syncKey || '') + '" autocomplete="off">', 'Same secret word on every phone.') +
+      field('Sync key', '<input class="in" name="syncKey" value="' + esc(m.syncKey || '') + '" autocomplete="off" autocapitalize="off">', 'Kitchen passcode. Same on every phone.') +
+      (A.syncConfigured() ? '</div></details>' : '') +
       '<div class="btns" style="margin-bottom:8px"><button class="btn" data-act="saveSettings">Save settings</button>' + (A.syncConfigured() ? '<button class="btn alt" data-act="syncNow">Sync now</button>' : '') + '</div>' +
       '<div class="section"><h2>Backup</h2></div><p class="sub" style="margin-top:0">Keep a copy of everything on this phone as a file. Good to do every week, even with sync on.</p>' +
       '<div class="btns"><button class="btn small alt" data-act="backup">Download backup</button><label class="btn small alt" style="cursor:pointer">Restore from file<input type="file" id="restoreFile" accept=".json,application/json" hidden></label></div>' +
       (!hasData && !A.syncConfigured() ? '<div class="section"><h2>Try it out</h2></div><p class="sub" style="margin-top:0">Fill the app with a sample menu, stock and 10 days of orders so you can explore.</p><button class="btn small alt" data-act="demo">Load sample data</button>' : '') +
       '<div class="section"><h2>Start fresh</h2></div><p class="sub" style="margin-top:0">Removes everything stored on this phone. Data already in the Google Sheet stays there and comes back on next sync.</p>' +
       '<button class="btn small danger" data-act="erase">Erase this phone’s data</button>' +
-      '<p class="sub" style="margin-top:24px">Version 1.8 · device ' + esc(m.device || '') + ' · stored in ' + esc(S.adapter.kind) + '</p></form>';
+      '<p class="sub" style="margin-top:24px">Version 2.0 · device ' + esc(m.device || '') + ' · stored in ' + esc(S.adapter.kind) + '</p></form>';
   };
   acts.saveSettings = async (arg, el) => {
     const f = $('#setf');
@@ -468,5 +472,5 @@
   }
   document.addEventListener('submit', (e) => e.preventDefault()); // Enter in a field must not reload the app
   document.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.getAttribute && e.target.getAttribute('role') === 'button') { e.preventDefault(); e.target.click(); } });
-  start();
+  A.ready = start();
 })();
